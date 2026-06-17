@@ -24,4 +24,23 @@ interface FeedApi {
         @Part("tags") tags: RequestBody, // JSON array stringificado
         @Part files: List<MultipartBody.Part>? // Corresponde a upload.array("files")
     ): ApiResponseDto<PublicationDto>
+
+    data class UpdatePublicationRequest(
+        val title: String,
+        val content: String
+    )
+
+    @PUT("publications/{id}")
+    suspend fun updatePublication(
+        @Path("id") id: Int,
+        @Body request: UpdatePublicationRequest
+    ): ApiResponseDto<PublicationDto>
+
+    @DELETE("publications/{id}")
+    suspend fun deletePublication(
+        @Path("id") id: Int
+    ): ApiResponseDto<Unit>
+
+    @GET("categories")
+    suspend fun getCategories(): ApiResponseDto<List<com.example.myapplication.data.remote.dto.TagDto>>
 }

@@ -88,4 +88,35 @@ class FeedRepositoryImpl(
             Result.failure(e)
         }
     }
+
+    override suspend fun updatePublication(id: Int, title: String, content: String): Result<Unit> {
+        return try {
+            api.updatePublication(id, FeedApi.UpdatePublicationRequest(title, content))
+            refreshFeed()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun deletePublication(id: Int): Result<Unit> {
+        return try {
+            api.deletePublication(id)
+            dao.deletePublicationWithDetails(id)
+            refreshFeed()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun getCategories(): Result<List<com.example.myapplication.domain.model.Tag>> {
+        return try {
+            val response = api.getCategories()
+            val tags = response.data?.map { com.example.myapplication.domain.model.Tag(it.id, it.name) } ?: emptyList()
+            Result.success(tags)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

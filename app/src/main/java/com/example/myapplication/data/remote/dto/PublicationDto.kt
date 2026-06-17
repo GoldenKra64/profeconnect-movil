@@ -5,7 +5,7 @@ data class PublicationDto(
     val title: String,
     val content: String,
     val isAnonymous: Boolean,
-    val authorName: String, // Asegúrate de que el backend envíe esto
+    val author: AuthorDto, // Updated to use object
     val createdAt: String, // o String si el backend manda ISO 8601
     val attachments: List<AttachmentDto> = emptyList(),
     val tags: List<TagDto> = emptyList(),
@@ -23,6 +23,14 @@ data class AttachmentDto(
 data class TagDto(
     val id: Int,
     val name: String
+)
+
+data class AuthorDto(
+    val id: Int?,
+    val firstName: String,
+    val lastName: String,
+    val institutionalEmail: String?,
+    val role: String?
 )
 
 data class PaginatedPublicationsDto(

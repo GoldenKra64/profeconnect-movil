@@ -5,6 +5,7 @@ data class Publication(
     val title: String,
     val content: String,
     val isAnonymous: Boolean,
+    val authorId: Int?,
     val authorName: String,
     val attachments: List<PostAttachment>,
     val tags: List<Tag>,
