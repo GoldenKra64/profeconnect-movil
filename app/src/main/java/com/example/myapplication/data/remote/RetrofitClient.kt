@@ -39,7 +39,7 @@ object RetrofitClient {
         .build()
 
     private fun resolvedBaseUrl(): String {
-        return "https://profeconnect-backend.up.railway.app/api/v1/"
+        return com.example.myapplication.BuildConfig.API_URL
     }
 
     private val retrofit: Retrofit by lazy {

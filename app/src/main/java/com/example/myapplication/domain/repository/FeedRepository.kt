@@ -16,4 +16,8 @@ interface FeedRepository {
         tagIds: List<Int>,
         files: List<java.io.File> // Archivos físicos para adjuntos
     ): Result<Unit>
+
+    suspend fun updatePublication(id: Int, title: String, content: String): Result<Unit>
+    suspend fun deletePublication(id: Int): Result<Unit>
+    suspend fun getCategories(): Result<List<com.example.myapplication.domain.model.Tag>>
 }

@@ -14,12 +14,14 @@ import com.example.myapplication.domain.model.Tag
 
 // DTO -> Entity (De Internet a Base de Datos)
 fun PublicationDto.toEntity(): PublicationEntity {
+    val authorNameStr = if (isAnonymous) "Anónimo" else "${author.firstName} ${author.lastName}".trim()
     return PublicationEntity(
         id = id,
         title = title,
         content = content,
         isAnonymous = isAnonymous,
-        authorName = authorName,
+        authorId = author.id,
+        authorName = authorNameStr,
         createdAt = createdAt
     )
 }
@@ -47,6 +49,7 @@ fun PublicationWithDetails.toDomain(): Publication {
         title = publication.title,
         content = publication.content,
         isAnonymous = publication.isAnonymous,
+        authorId = publication.authorId,
         authorName = publication.authorName ?: "Anónimo",
         attachments = attachments.map {
             PostAttachment(

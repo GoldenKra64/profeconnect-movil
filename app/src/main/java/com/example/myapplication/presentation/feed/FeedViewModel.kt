@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.myapplication.data.local.AuthSessionStorage
+import java.io.File
 
 class FeedViewModel(
     private val getFeedUseCase: GetFeedUseCase,
@@ -35,8 +37,20 @@ class FeedViewModel(
             _uiState.update { it.copy(selectedTagId = savedTagId) }
         }
 
+        _uiState.update { it.copy(currentUserId = AuthSessionStorage.getSession()?.user?.id) }
+
+        loadCategories()
         observeFeed(savedTagId)
         refreshFeed()
+    }
+
+    private fun loadCategories() {
+        viewModelScope.launch {
+            val result = repository.getCategories()
+            result.onSuccess { tags ->
+                _uiState.update { it.copy(categories = tags) }
+            }
+        }
     }
 
     fun setTagFilter(tagId: Int?) {
@@ -71,6 +85,45 @@ class FeedViewModel(
             }
 
             _uiState.update { it.copy(isRefreshing = false) }
+        }
+    }
+
+    fun createPublication(title: String, content: String, isAnonymous: Boolean, tagIds: List<Int>, files: List<File>) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
+            val result = repository.createPublication(title, content, isAnonymous, tagIds, files)
+            result.onFailure { e ->
+                _uiState.update { it.copy(error = e.message, isLoading = false) }
+            }
+            result.onSuccess {
+                _uiState.update { it.copy(isLoading = false) }
+            }
+        }
+    }
+
+    fun updatePublication(id: Int, title: String, content: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
+            val result = repository.updatePublication(id, title, content)
+            result.onFailure { e ->
+                _uiState.update { it.copy(error = e.message, isLoading = false) }
+            }
+            result.onSuccess {
+                _uiState.update { it.copy(isLoading = false) }
+            }
+        }
+    }
+
+    fun deletePublication(id: Int) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, error = null) }
+            val result = repository.deletePublication(id)
+            result.onFailure { e ->
+                _uiState.update { it.copy(error = e.message, isLoading = false) }
+            }
+            result.onSuccess {
+                _uiState.update { it.copy(isLoading = false) }
+            }
         }
     }
 

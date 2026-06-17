@@ -1,5 +1,6 @@
 package com.example.myapplication.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 
@@ -9,6 +10,6 @@ import androidx.room.Index
     indices = [Index("tagId")] // Índice para acelerar las búsquedas por etiqueta
 )
 data class PublicationTagCrossRef(
-    val postId: Int,
-    val tagId: Int
+    @ColumnInfo(name = "postId") val postId: Int,
+    @ColumnInfo(name = "tagId") val tagId: Int
 )

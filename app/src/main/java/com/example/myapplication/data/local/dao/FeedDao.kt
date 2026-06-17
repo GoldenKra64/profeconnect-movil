@@ -39,4 +39,16 @@ interface FeedDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertPublicationTagCrossRefs(crossRefs: List<PublicationTagCrossRef>)
+
+    @Query("DELETE FROM publications WHERE id = :postId")
+    suspend fun deletePublicationById(postId: Int)
+
+    @Query("DELETE FROM publication_tags WHERE postId = :postId")
+    suspend fun deletePublicationTagsByPostId(postId: Int)
+
+    @Transaction
+    suspend fun deletePublicationWithDetails(postId: Int) {
+        deletePublicationTagsByPostId(postId)
+        deletePublicationById(postId)
+    }
 }
